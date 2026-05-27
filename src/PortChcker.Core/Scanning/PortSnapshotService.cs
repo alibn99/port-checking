@@ -12,7 +12,11 @@ public sealed class PortSnapshotService(ICommandRunner commandRunner, IProcessCa
         var parsed = NetstatParser.Parse(output);
 
         return parsed
-            .Select(entry => entry with { ProcessName = processCatalog.GetProcessName(entry.ProcessId) })
+            .Select(entry =>
+            {
+                var processName = processCatalog.GetProcessName(entry.ProcessId);
+                return entry with { ProcessName = string.IsNullOrWhiteSpace(processName) ? "Exited" : processName };
+            })
             .ToArray();
     }
 }
