@@ -4,5 +4,74 @@
         Title="Port Chcker"
         Height="640"
         Width="960">
-    <Grid />
+    <Window.InputBindings>
+        <KeyBinding Key="Enter" Command="{Binding SearchCommand}" />
+    </Window.InputBindings>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,16">
+            <TextBlock FontSize="28" FontWeight="SemiBold" Text="Port Chcker" />
+            <TextBlock Foreground="#5A6475"
+                       Margin="0,6,0,0"
+                       Text="Find busy ports, inspect the owning process, and free them after confirmation." />
+        </StackPanel>
+
+        <Grid Grid.Row="1" Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <TextBox Grid.Column="0"
+                     Margin="0,0,12,0"
+                     Padding="10,8"
+                     Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
+            <Button Grid.Column="1"
+                    Margin="0,0,12,0"
+                    Padding="18,8"
+                    Command="{Binding SearchCommand}"
+                    Content="Search" />
+            <Button Grid.Column="2"
+                    Padding="18,8"
+                    Command="{Binding RefreshCommand}"
+                    Content="Refresh" />
+        </Grid>
+
+        <DataGrid Grid.Row="2"
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False"
+                  HeadersVisibility="Column"
+                  IsReadOnly="True"
+                  ItemsSource="{Binding VisibleEntries}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Port" Binding="{Binding Port}" Width="90" />
+                <DataGridTextColumn Header="Protocol" Binding="{Binding Protocol}" Width="100" />
+                <DataGridTextColumn Header="Process" Binding="{Binding ProcessName}" Width="*" />
+                <DataGridTextColumn Header="PID" Binding="{Binding ProcessId}" Width="120" />
+                <DataGridTemplateColumn Header="Action" Width="120">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Padding="12,6"
+                                    Command="{Binding DataContext.FreePortCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                    CommandParameter="{Binding}"
+                                    Content="Free" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <TextBlock Grid.Row="3"
+                   Margin="0,12,0,0"
+                   Foreground="#5A6475"
+                   Text="{Binding StatusMessage}" />
+    </Grid>
 </Window>
