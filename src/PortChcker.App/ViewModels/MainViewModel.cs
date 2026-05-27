@@ -77,8 +77,18 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
     public async Task RefreshAsync()
     {
-        allEntries = (await snapshotService.GetBusyPortsAsync(CancellationToken.None)).ToList();
-        ApplySearch();
+        try
+        {
+            allEntries = (await snapshotService.GetBusyPortsAsync(CancellationToken.None)).ToList();
+            ApplySearch();
+        }
+        catch (Exception ex)
+        {
+            allEntries = new List<PortEntry>();
+            visibleEntries.Clear();
+            StatusMessage = ex.Message;
+            OnPropertyChanged(nameof(VisibleEntries));
+        }
     }
 
     public void ApplySearch()
@@ -102,9 +112,16 @@ public sealed class MainViewModel : INotifyPropertyChanged
             return;
         }
 
-        releaseService.FreePort(entry);
-        await RefreshAsync();
-        StatusMessage = $"Freed port {entry.Port}.";
+        try
+        {
+            releaseService.FreePort(entry);
+            await RefreshAsync();
+            StatusMessage = $"Freed port {entry.Port}.";
+        }
+        catch (Exception ex)
+        {
+            StatusMessage = ex.Message;
+        }
     }
 
     private void OnPropertyChanged([CallerMemberName] string? propertyName = null)
