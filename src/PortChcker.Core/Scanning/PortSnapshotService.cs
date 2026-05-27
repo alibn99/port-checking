@@ -1,0 +1,18 @@
+using PortChcker.Core.Abstractions;
+using PortChcker.Core.Models;
+using PortChcker.Core.Parsing;
+
+namespace PortChcker.Core.Scanning;
+
+public sealed class PortSnapshotService(ICommandRunner commandRunner, IProcessCatalog processCatalog)
+{
+    public async Task<IReadOnlyList<PortEntry>> GetBusyPortsAsync(CancellationToken cancellationToken)
+    {
+        var output = await commandRunner.RunNetstatAsync(cancellationToken);
+        var parsed = NetstatParser.Parse(output);
+
+        return parsed
+            .Select(entry => entry with { ProcessName = processCatalog.GetProcessName(entry.ProcessId) })
+            .ToArray();
+    }
+}
