@@ -3,7 +3,7 @@ using PortChcker.Core.Models;
 
 namespace PortChcker.Core.Actions;
 
-public sealed class PortReleaseService(IProcessTerminator processTerminator)
+public sealed class PortReleaseService(IProcessTerminator processTerminator) : IPortReleaseService
 {
     public void FreePort(PortEntry entry)
     {

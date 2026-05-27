@@ -4,7 +4,7 @@ using PortChcker.Core.Parsing;
 
 namespace PortChcker.Core.Scanning;
 
-public sealed class PortSnapshotService(ICommandRunner commandRunner, IProcessCatalog processCatalog)
+public sealed class PortSnapshotService(ICommandRunner commandRunner, IProcessCatalog processCatalog) : IPortSnapshotService
 {
     public async Task<IReadOnlyList<PortEntry>> GetBusyPortsAsync(CancellationToken cancellationToken)
     {

@@ -19,5 +19,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\PortChcker.Core\PortChcker.Core.csproj" />
+    <ProjectReference Include="..\..\src\PortChcker.App\PortChcker.App.csproj" />
   </ItemGroup>
 </Project>

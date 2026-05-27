@@ -1,0 +1,8 @@
+<Window x:Class="PortChcker.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Port Chcker"
+        Height="640"
+        Width="960">
+    <Grid />
+</Window>
