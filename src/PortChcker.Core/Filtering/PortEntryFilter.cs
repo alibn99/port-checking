@@ -16,6 +16,7 @@ public static class PortEntryFilter
         return entries.Where(entry =>
             entry.Port.ToString().Contains(normalized, StringComparison.OrdinalIgnoreCase) ||
             entry.ProcessId.ToString().Contains(normalized, StringComparison.OrdinalIgnoreCase) ||
-            entry.ProcessName.Contains(normalized, StringComparison.OrdinalIgnoreCase));
+            entry.ProcessName.Contains(normalized, StringComparison.OrdinalIgnoreCase) ||
+            entry.Protocol.Contains(normalized, StringComparison.OrdinalIgnoreCase));
     }
 }

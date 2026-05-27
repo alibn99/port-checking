@@ -18,4 +18,23 @@ public class PortEntryFilterTests
 
         Assert.Equal(2, results.Length);
     }
+
+    [Theory]
+    [InlineData("3000", 1)]
+    [InlineData("node", 1)]
+    [InlineData("1234", 1)]
+    [InlineData("tcp", 1)]
+    [InlineData("missing", 0)]
+    public void Apply_FiltersByPortProcessPidAndProtocol(string query, int expectedCount)
+    {
+        var entries = new[]
+        {
+            new PortEntry(3000, "TCP", 1234, "node.exe"),
+            new PortEntry(5173, "UDP", 4321, "vite.exe"),
+        };
+
+        var results = PortEntryFilter.Apply(entries, query).ToArray();
+
+        Assert.Equal(expectedCount, results.Length);
+    }
 }
